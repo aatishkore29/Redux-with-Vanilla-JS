@@ -1,4 +1,4 @@
-import redux from "redux";
+const redux = require("redux");
 
 // Actions
 const ADD_TODO = "Add TODO";
@@ -11,8 +11,7 @@ const toggleTodo = (index) => ({ index, type: TOGGLE_TODO }); //Toggle todo acti
 // Initial state
 const initialState = { todos: [] };
 
-// Reducers
-// must return the updated state
+// Reducers must return the updated state
 function todoReducer(state = initialState, action) {
   // Takes 2 params
   switch (
@@ -27,7 +26,7 @@ function todoReducer(state = initialState, action) {
     case TOGGLE_TODO:
       return {
         ...state,
-        todos: todos.map((todo, i) => {
+        todos: state.todos.map((todo, i) => {
           if (i == action.index) {
             todo.completed = !todo.completed;
           }
@@ -39,3 +38,15 @@ function todoReducer(state = initialState, action) {
       return state;
   }
 }
+
+// Creating the store
+const store = redux.createStore(todoReducer);
+
+// dispatch actions
+store.dispatch(addTodo("Wakeup at 4 am"));
+store.dispatch(addTodo("Sleep at 10 pm"));
+store.dispatch(toggleTodo(0));
+store.dispatch(addTodo("Gym at 6am."));
+
+// read the date from the store
+console.log(store.getState());
